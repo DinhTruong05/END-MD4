@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết giao dịch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .field span {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+
+        .actions {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .actions a {
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 4px;
+            color: white;
+            background-color: #007BFF;
+        }
+
+        .actions a.delete {
+            background-color: #dc3545;
+        }
+
+        .actions a:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Chi tiết giao dịch</h2>
+
+    <div class="field">
+        <label>Mã GD</label>
+        <span th:text="${transaction.maGiaoDich}"></span>
+    </div>
+
+    <div class="field">
+        <label>Tên KH</label>
+        <span th:text="${transaction.khachHang.ten}"></span>
+    </div>
+
+    <div class="field">
+        <label>Loại DV</label>
+        <span th:text="${transaction.loaiDichVu}"></span>
+    </div>
+
+    <div class="field">
+        <label>Ngày GD</label>
+        <span th:text="${#temporals.format(transaction.ngayGiaoDich,'dd/MM/yyyy')}"></span>
+    </div>
+
+    <div class="field">
+        <label>Đơn giá (VND/m²)</label>
+        <span th:text="${transaction.donGia}"></span>
+    </div>
+
+    <div class="field">
+        <label>Diện tích (m²)</label>
+        <span th:text="${transaction.dienTich}"></span>
+    </div>
+
+    <div class="field">
+        <label>SDT</label>
+        <span th:text="${transaction.khachHang.sdt}"></span>
+    </div>
+
+    <div class="field">
+        <label>Email</label>
+        <span th:text="${transaction.khachHang.email}"></span>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/transaction}">Quay lại</a>
+        <a th:href="@{'/transaction/delete/' + ${transaction.maGiaoDich}}"
+           class="delete" onclick="return confirm('Bạn có muốn xóa giao dịch này không?');">Xóa</a>
+    </div>
+</div>
+</body>
+</html>

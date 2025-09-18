@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách giao dịch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"], select {
+            padding: 6px 10px;
+            margin-right: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 6px 12px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        a.button {
+            text-decoration: none;
+            padding: 6px 12px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        a.button:hover {
+            background-color: #1e7e34;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Danh sách giao dịch</h2>
+
+
+<form th:action="@{/transaction}" method="get">
+    <a th:href="@{/transaction/add}" class="button">Thêm mới</a>
+    <input type="text" name="ten" placeholder="Tên khách hàng" th:value="${param.ten}">
+    <select name="loai">
+        <option value="">Tất cả</option>
+        <option value="Đất" th:selected="${param.loai=='Đất'}">Đất</option>
+        <option value="Nhà và đất" th:selected="${param.loai=='Nhà và đất'}">Nhà và đất</option>
+    </select>
+    <button type="submit">Tìm kiếm</button>
+
+</form>
+
+
+<table>
+    <thead>
+    <tr>
+        <th>Mã GD</th>
+        <th>Tên KH</th>
+        <th>Loại DV</th>
+        <th>Ngày GD</th>
+        <th>Đơn giá (VND/m²)</th>
+        <th>Diện tích (m²)</th>
+        <th>Chi tiết</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="gd : ${listGD}">
+        <td th:text="${gd.maGiaoDich}"></td>
+        <td th:text="${gd.khachHang.ten}"></td>
+        <td th:text="${gd.loaiDichVu}"></td>
+        <td th:text="${#temporals.format(gd.ngayGiaoDich, 'dd/MM/yyyy')}"></td>
+        <td th:text="${gd.donGia}"></td>
+        <td th:text="${gd.dienTich}"></td>
+        <td>
+            <a th:href="@{'/transaction/view/' + ${gd.maGiaoDich}}" class="button">Chi tiết</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

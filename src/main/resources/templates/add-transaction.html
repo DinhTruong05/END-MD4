@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm giao dịch</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Thêm mới giao dịch</h2>
+
+    <form th:action="@{/transaction/add}" method="post" th:object="${transaction}">
+        <!-- Mã giao dịch -->
+        <label for="maGiaoDich">Mã giao dịch</label>
+        <input type="text" id="maGiaoDich" th:field="*{maGiaoDich}" placeholder="MGD-XXXX" required>
+        <div class="error" th:if="${#fields.hasErrors('maGiaoDich')}" th:errors="*{maGiaoDich}"></div>
+
+        <!-- Khách hàng -->
+        <label for="khachHang">Khách hàng</label>
+        <select id="khachHang" th:field="*{khachHang}" required>
+            <option value="">-- Chọn khách hàng --</option>
+            <option th:each="kh : ${listCustomer}" th:value="${kh.id}" th:text="${kh.ten}"></option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('khachHang')}" th:errors="*{khachHang}"></div>
+
+        <!-- Loại dịch vụ -->
+        <label for="loaiDichVu">Loại dịch vụ</label>
+        <select id="loaiDichVu" th:field="*{loaiDichVu}" required>
+            <option value="">-- Chọn loại dịch vụ --</option>
+            <option th:value="'Đất'" th:text="'Đất'"></option>
+            <option th:value="'Nhà và đất'" th:text="'Nhà và đất'"></option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('loaiDichVu')}" th:errors="*{loaiDichVu}"></div>
+
+        <!-- Ngày giao dịch -->
+        <label for="ngayGiaoDich">Ngày giao dịch</label>
+        <input type="date" id="ngayGiaoDich" th:field="*{ngayGiaoDich}" required>
+        <div class="error" th:if="${#fields.hasErrors('ngayGiaoDich')}" th:errors="*{ngayGiaoDich}"></div>
+
+        <!-- Đơn giá -->
+        <label for="donGia">Đơn giá (VND/m²)</label>
+        <input type="number" id="donGia" th:field="*{donGia}" min="500000" required>
+        <div class="error" th:if="${#fields.hasErrors('donGia')}" th:errors="*{donGia}"></div>
+
+        <!-- Diện tích -->
+        <label for="dienTich">Diện tích (m²)</label>
+        <input type="number" id="dienTich" th:field="*{dienTich}" min="20" required>
+        <div class="error" th:if="${#fields.hasErrors('dienTich')}" th:errors="*{dienTich}"></div>
+
+        <!-- Submit -->
+        <button type="submit">Thêm mới</button>
+    </form>
+</div>
+</body>
+</html>
